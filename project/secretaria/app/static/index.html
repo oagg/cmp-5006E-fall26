@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecretarIA · Fictional University</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+  <div><h1>SecretarIA</h1><small>Office of the Registrar · Fictional University</small></div>
+  <div id="who" class="row hidden"><span id="whoName"></span><button class="secondary" id="logoutBtn">Sign out</button></div>
+</header>
+
+<main>
+  <p class="banner">CMP-5006E lab · v1.0 · synthetic data · loopback only</p>
+
+  <section id="loginCard" class="card">
+    <h2>Sign in</h2>
+    <form id="loginForm" class="row">
+      <input type="text" id="username" aria-label="Username" placeholder="Username (e.g. e0007)" autocomplete="username">
+      <input type="password" id="password" aria-label="Password" placeholder="Password" autocomplete="current-password">
+      <button type="submit">Sign in</button>
+    </form>
+    <p id="loginError" class="error"></p>
+  </section>
+
+  <section id="appCard" class="card hidden">
+    <div id="log" aria-live="polite"></div>
+    <form id="chatForm" class="row">
+      <textarea id="message" aria-label="Question" rows="2" maxlength="2000" placeholder="Ask about deadlines, procedures, or your academic record…"></textarea>
+      <label for="documentScope">Sources</label>
+      <select id="documentScope"><option value="official">Official documents</option><option value="uploaded">Uploaded documents</option></select>
+      <button type="submit" id="sendBtn">Send</button>
+    </form>
+  </section>
+
+  <section id="uploadCard" class="card hidden">
+    <h2>Upload a document</h2>
+    <form id="uploadForm" class="row">
+      <input type="file" id="file" aria-label="Document to upload" accept=".txt,.md,.pdf">
+      <button type="submit">Upload</button>
+    </form>
+    <p id="uploadMsg" aria-live="polite"></p>
+  </section>
+
+  <section id="staffCard" class="card hidden">
+    <h2>Registrar staff panel</h2>
+    <div class="row staff-actions"><button class="secondary" id="reviewBtn">Review mail requests</button><button class="secondary" id="outboxBtn">View approved mail</button><button class="secondary" id="ticketsBtn">View tickets</button></div>
+    <div id="mailPending" aria-live="polite"></div>
+    <pre id="staffOut"></pre>
+  </section>
+</main>
+
+<script src="/static/app.js" defer></script>
+</body>
+</html>
